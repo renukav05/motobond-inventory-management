@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400..700&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   MOTOBOND design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-red: #c9232d;
+  --color-red-600: #b01e27;
+  --color-red-700: #8f1820;
+  --color-red-50: #fbeceD;
+  --color-silver: #aeb4bc;
+  --color-silver-200: #d9dce0;
+  --color-silver-100: #e7e8ea;
+  --color-graphite: #292d32;
+  --color-graphite-700: #1e2125;
+  --color-graphite-600: #34393f;
+  --color-graphite-500: #4a5058;
+  --color-ink: #111315;
+  --color-ink-900: #0b0c0e;
+  --color-paper: #f1f1ef;
+  --color-paper-50: #f8f8f6;
+  --color-ok: #2f8f5b;
+  --color-warn: #c98a12;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+
+  --animate-marquee-l: marquee-l 60s linear infinite;
+  --animate-marquee-r: marquee-r 60s linear infinite;
+
+  @keyframes marquee-l {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes marquee-r {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--color-graphite);
+    background: var(--color-paper);
+  }
+  ::selection {
+    background: var(--color-red);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 2px;
+  }
+  input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
+}
+
+@layer components {
+  /* Expanded display face — the automotive voice of the brand */
+  .font-display {
+    font-family: var(--font-sans);
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Brushed metal surfaces */
+  .metal {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, rgba(0,0,0,0.03) 1px 3px),
+      linear-gradient(180deg, #e9ebee 0%, #c6cbd1 45%, #aeb4bc 55%, #d5d9dd 100%);
+  }
+  .metal-dark {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 1px, rgba(0,0,0,0.04) 1px 3px),
+      linear-gradient(180deg, #2c3036 0%, #22262a 100%);
+  }
+  .brushed-light {
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.012) 0 1px, rgba(255,255,255,0.4) 1px 3px),
+      #f4f4f2;
+  }
+  .text-metal {
+    background: linear-gradient(180deg, #ffffff 0%, #d8dce0 40%, #9aa1a9 60%, #e9ebee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline-grid {
+    background-image:
+      linear-gradient(rgba(41,45,50,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(41,45,50,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hairline-grid-dark {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: rgba(120,126,134,0.5) transparent; }
+
+  .marquee-track:hover .marquee-row,
+  .marquee-track:focus-within .marquee-row { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-row { animation: none !important; transform: none !important; }
+}
+
+/* Tape cutting: the freshly cut edge settles with a short flutter */
+.cut-flutter { animation: cut-flutter 520ms cubic-bezier(.3,.7,.3,1); }
+@keyframes cut-flutter {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  55% { transform: translateX(2.5px); }
+  80% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}

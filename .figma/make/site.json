@@ -1,0 +1,11 @@
+{
+  "description": "Showcases Motobond’s automotive adhesive solutions and helps employees and administrators track rolls, manage stock, record tape cuts, and monitor inventory.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Motobond Industries — Precision Automotive Adhesive Tapes"
+}
