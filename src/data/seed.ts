@@ -83,6 +83,23 @@ export const CATEGORIES: Category[] = [
 
 export const categoryById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<CategoryId, Category>
 
+export const CATEGORY_IMAGE_URLS: Record<CategoryId, string> = {
+  'double-sided': '/images/oem.jpg',
+  'single-sided': '/images/tier1.jpg',
+  foam: '/images/tier2.jpg',
+  masking: '/images/branding.jpg',
+  pvc: '/images/slitting.jpg',
+  pet: '/images/assortment.jpg',
+  'protective-film': '/images/sticker.jpg',
+  specialty: '/images/warehouse.jpg',
+}
+
+export function getProductImageUrl(product: Pick<Product, 'category' | 'imageUrl'>): string {
+  const custom = product.imageUrl?.trim()
+  if (custom) return custom
+  return CATEGORY_IMAGE_URLS[product.category] ?? '/images/assortment.jpg'
+}
+
 const VENDOR_SEED: Array<[string, string, string, Vendor['mark']['shape'], Vendor['mark']['style'], CategoryId[]]> = [
   ['Nordtek Adhesive Systems', 'Ananya Rao', 'Pune', 'hex', 'wide', ['double-sided', 'foam']],
   ['Kaizen Bond Co.', 'Hiroshi Tanaka', 'Chennai', 'circle', 'serif', ['double-sided', 'specialty']],

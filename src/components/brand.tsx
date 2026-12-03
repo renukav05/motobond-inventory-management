@@ -1,5 +1,6 @@
-import { useId } from 'react'
-import type { Category, Vendor } from '@/data/types'
+import { useId, useState } from 'react'
+import { categoryById, getProductImageUrl } from '@/data/seed'
+import type { Category, Product, Vendor } from '@/data/types'
 import { cx } from '@/lib/format'
 
 /** MOTOBOND logo: a tape roll seen edge-on, cut by a red bond line. */
@@ -187,5 +188,47 @@ export function SocialIcon({ name }: { name: 'linkedin' | 'instagram' | 'youtube
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
       {p}
     </svg>
+  )
+}
+
+function resolvePublicAsset(url: string): string {
+  if (/^(https?:|data:|blob:)/i.test(url)) return url
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base.replace(/\/$/, '')}/${url.replace(/^\//, '')}`
+}
+
+/**
+ * Renders a product's image (API `imageUrl` or local category asset) and falls
+ * back to the crisp SVG `TapeRoll` graphic if an image fails to load.
+ */
+export function ProductVisual({
+  product,
+  fallbackSize = 150,
+  fill = 0.85,
+  depth = 0.28,
+  className,
+}: {
+  product: Pick<Product, 'name' | 'category' | 'imageUrl'>
+  fallbackSize?: number
+  fill?: number
+  depth?: number
+  className?: string
+}) {
+  const [broken, setBroken] = useState(false)
+  const cat = categoryById[product.category]
+  const src = resolvePublicAsset(getProductImageUrl(product))
+
+  if (broken) {
+    return <TapeRoll tone={cat.tone} size={fallbackSize} fill={fill} depth={depth} tail={false} />
+  }
+
+  return (
+    <img
+      src={src}
+      alt={product.name}
+      loading="lazy"
+      onError={() => setBroken(true)}
+      className={cx('h-full w-full object-cover', className)}
+    />
   )
 }

@@ -60,6 +60,7 @@ describe('Motobond Inventory Backend API & Business Logic', () => {
       minStockRolls: 3,
     })
     expect(prodRes.status).toBe(201)
+    expect(prodRes.body.data.imageUrl).toBe('/images/oem.jpg')
     const productId = prodRes.body.data.id as string
 
     // 2. Create a vendor

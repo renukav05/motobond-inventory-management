@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react'
-import { TapeRoll } from '@/components/brand'
+import { ProductVisual, TapeRoll } from '@/components/brand'
 import { Button, Input, Pagination, paginate } from '@/components/ui'
 import { CATEGORIES, categoryById } from '@/data/seed'
 import type { CategoryId } from '@/data/types'
@@ -76,8 +76,8 @@ export default function CategoryPage({ id }: { id: string }) {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {pg.rows.map((p) => (
               <article key={p.id} className="group rounded-2xl border border-silver-200 bg-white p-5 transition-[border,box-shadow] hover:border-silver hover:shadow-[0_16px_40px_-24px_rgba(17,19,21,0.35)]">
-                <div className="brushed-light -mx-1 mb-4 flex h-36 items-center justify-center rounded-xl">
-                  <TapeRoll tone={cat.tone} size={150} fill={0.7 + (p.widthMm % 5) * 0.06} depth={Math.min(0.9, 0.18 + p.widthMm / 120)} tail={false} />
+                <div className="brushed-light -mx-1 mb-4 flex h-36 items-center justify-center overflow-hidden rounded-xl">
+                  <ProductVisual product={p} fallbackSize={150} fill={0.7 + (p.widthMm % 5) * 0.06} depth={Math.min(0.9, 0.18 + p.widthMm / 120)} />
                 </div>
                 <p className="font-mono text-[13px] text-graphite-500">{p.sku}</p>
                 <h3 className="mt-1 text-[17px] leading-snug font-bold">{p.name}</h3>

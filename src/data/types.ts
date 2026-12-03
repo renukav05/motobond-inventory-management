@@ -35,6 +35,7 @@ export interface Product {
   purchasePrice: number // INR per roll
   sellingPrice: number // INR per roll
   minStockRolls: number
+  imageUrl?: string
   active: boolean
   createdAt: string
   updatedAt?: string

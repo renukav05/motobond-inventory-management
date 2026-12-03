@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose'
-import { CATEGORY_IDS, type CategoryId } from '../types/domain.js'
+import { CATEGORY_IDS, getDefaultProductImageUrl, type CategoryId } from '../types/domain.js'
 
 export interface ProductDoc extends Document {
   name: string
@@ -12,6 +12,7 @@ export interface ProductDoc extends Document {
   purchasePrice: number
   sellingPrice: number
   minStockRolls: number
+  imageUrl?: string
   active: boolean
   createdAt: Date
   updatedAt: Date
@@ -29,6 +30,7 @@ const productSchema = new Schema<ProductDoc>(
     purchasePrice: { type: Number, required: true, min: 0 },
     sellingPrice: { type: Number, required: true, min: 0 },
     minStockRolls: { type: Number, required: true, min: 0, default: 5 },
+    imageUrl: { type: String, trim: true, default: '' },
     active: { type: Boolean, required: true, default: true, index: true },
   },
   {
@@ -37,6 +39,9 @@ const productSchema = new Schema<ProductDoc>(
     toJSON: {
       transform(_doc, ret: Record<string, unknown>) {
         ret.id = String(ret._id)
+        if (!ret.imageUrl && typeof ret.category === 'string') {
+          ret.imageUrl = getDefaultProductImageUrl(ret.category as CategoryId)
+        }
         delete ret._id
         return ret
       },

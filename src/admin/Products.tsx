@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Pencil, Plus, Power, Search } from 'lucide-react'
-import { TapeRoll } from '@/components/brand'
+import { ProductVisual } from '@/components/brand'
 import { Button, Field, Input, Modal, Pagination, paginate, Select, StatusPill, Toast, TxBadge } from '@/components/ui'
 import { CATEGORIES, categoryById } from '@/data/seed'
 import type { CategoryId, Product } from '@/data/types'
@@ -188,8 +188,8 @@ export function ProductDetail({ id }: { id: string }) {
       <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
         <div className="space-y-6">
           <Panel>
-            <div className="metal-dark -m-5 mb-5 flex justify-center rounded-t-2xl py-8 md:-m-6 md:mb-6">
-              <TapeRoll tone={cat.tone} size={240} fill={s.availableRollCount ? 0.85 : 0.1} />
+            <div className="metal-dark -m-5 mb-5 flex h-56 items-center justify-center overflow-hidden rounded-t-2xl md:-m-6 md:mb-6">
+              <ProductVisual product={p} fallbackSize={240} fill={s.availableRollCount ? 0.85 : 0.1} />
             </div>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-4 text-[15px]">
               {[

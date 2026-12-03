@@ -11,6 +11,21 @@ export const CATEGORY_IDS = [
 
 export type CategoryId = (typeof CATEGORY_IDS)[number]
 
+export const CATEGORY_IMAGE_URLS: Record<CategoryId, string> = {
+  'double-sided': '/images/oem.jpg',
+  'single-sided': '/images/tier1.jpg',
+  foam: '/images/tier2.jpg',
+  masking: '/images/branding.jpg',
+  pvc: '/images/slitting.jpg',
+  pet: '/images/assortment.jpg',
+  'protective-film': '/images/sticker.jpg',
+  specialty: '/images/warehouse.jpg',
+}
+
+export function getDefaultProductImageUrl(category: CategoryId): string {
+  return CATEGORY_IMAGE_URLS[category] ?? '/images/assortment.jpg'
+}
+
 export const ROLL_STATUSES = ['available', 'depleted', 'damaged'] as const
 export type RollStatus = (typeof ROLL_STATUSES)[number]
 

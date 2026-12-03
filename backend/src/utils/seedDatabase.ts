@@ -7,7 +7,7 @@ import { Roll } from '../models/Roll.js'
 import { Settings } from '../models/Settings.js'
 import { Transaction } from '../models/Transaction.js'
 import { Vendor } from '../models/Vendor.js'
-import { CATEGORY_IDS, round2, type CategoryId } from '../types/domain.js'
+import { CATEGORY_IDS, getDefaultProductImageUrl, round2, type CategoryId } from '../types/domain.js'
 
 const VENDOR_SEED: Array<
   [string, string, string, 'hex' | 'circle' | 'slash' | 'diamond' | 'stack' | 'ring' | 'chevron' | 'square', 'serif' | 'wide' | 'mono' | 'condensed' | 'italic', CategoryId[]]
@@ -216,6 +216,7 @@ export async function seedDatabase(options: { forceReset?: boolean } = {}) {
     purchasePrice: number
     sellingPrice: number
     minStockRolls: number
+    imageUrl: string
     active: boolean
     createdAt: Date
   }
@@ -248,6 +249,7 @@ export async function seedDatabase(options: { forceReset?: boolean } = {}) {
         purchasePrice: purchase,
         sellingPrice: Math.round((purchase * (1.28 + rand() * 0.22)) / 5) * 5,
         minStockRolls: between(4, 10),
+        imageUrl: getDefaultProductImageUrl(catId),
         active: rand() > 0.03,
         createdAt: new Date(now - between(200, 900) * DAY),
       })

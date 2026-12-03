@@ -5,7 +5,7 @@ import { Product } from '../models/Product.js'
 import { Purchase } from '../models/Purchase.js'
 import { Roll } from '../models/Roll.js'
 import { Transaction } from '../models/Transaction.js'
-import { CATEGORY_IDS } from '../types/domain.js'
+import { CATEGORY_IDS, getDefaultProductImageUrl } from '../types/domain.js'
 import { AppError } from '../utils/AppError.js'
 
 const categoryEnum = z.enum(CATEGORY_IDS)
@@ -26,6 +26,7 @@ export const createProductSchema = z
     purchasePrice: z.number().finite().min(0, 'Purchase price must be 0 or greater.'),
     sellingPrice: z.number().finite().min(0, 'Selling price must be 0 or greater.'),
     minStockRolls: z.number().int('Minimum stock must be a whole number.').min(0),
+    imageUrl: z.string().trim().optional(),
     active: z.boolean().optional().default(true),
   })
   .refine((d) => d.sellingPrice >= d.purchasePrice, {
@@ -50,6 +51,7 @@ export const updateProductSchema = z
     purchasePrice: z.number().finite().min(0).optional(),
     sellingPrice: z.number().finite().min(0).optional(),
     minStockRolls: z.number().int().min(0).optional(),
+    imageUrl: z.string().trim().optional(),
     active: z.boolean().optional(),
   })
   .refine((d) => Object.keys(d).length > 0, { message: 'Provide at least one field to update.' })
@@ -121,7 +123,11 @@ export async function createProduct(req: Request, res: Response): Promise<void> 
   if (existing) {
     throw new AppError(409, 'SKU already exists.', 'DUPLICATE_SKU')
   }
-  const product = await Product.create(req.body)
+  const payload = {
+    ...req.body,
+    imageUrl: req.body.imageUrl || getDefaultProductImageUrl(req.body.category),
+  }
+  const product = await Product.create(payload)
   res.status(201).json({ ok: true, data: product.toJSON() })
 }
 
